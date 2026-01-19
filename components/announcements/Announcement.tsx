@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import {Info, MessageSquareDot, CircleX} from "lucide-react";
+import { Info, MessageSquareDot, CircleX } from "lucide-react";
 import NavArrowDown from "../icons/NavArrowDown";
-
 
 export default function Announcement() {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,7 +16,11 @@ export default function Announcement() {
       >
         <MessageSquareDot size={20} />
         <span className="text-lg font-semibold">Announcements</span>
-        <NavArrowDown />
+        <div
+          className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+        >
+          <NavArrowDown />
+        </div>
       </button>
 
       {isOpen && (
